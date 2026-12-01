@@ -1,4 +1,4 @@
-"""Extras section: physical prints sold on Etsy, with the calendar also on Amazon.
+"""Extras section: physical prints sold on Etsy, and on Amazon.
 
 Run from the repo root: python3 -m unittest tests/test_extras_section.py
 """
@@ -16,7 +16,9 @@ CSS = (ROOT / "styles.css").read_text(encoding="utf-8")
 CALENDAR_URL = "https://www.etsy.com/listing/4621033798"
 CALENDAR_AMAZON_URL = "https://www.amazon.com/dp/B0HSVXGLQF"
 POSTER_URL = "https://www.etsy.com/listing/4619695521"
+POSTER_AMAZON_URL = "https://www.amazon.com/dp/B0HTCH5F9N"
 CAD_POSTER_URL = "https://www.etsy.com/listing/4620179623"
+CAD_POSTER_AMAZON_URL = "https://www.amazon.com/dp/B0HTCGWLPF"
 
 
 def articles(html):
@@ -106,7 +108,7 @@ class ExtrasSectionTest(unittest.TestCase):
             ],
         )
 
-    def test_cards_are_etsy_only(self):
+    def test_cards_link_to_etsy_and_amazon(self):
         expected = {
             "drafting-scenes-calendar": {
                 "title": "2027 Drafting Scenes Wall Calendar",
@@ -154,29 +156,32 @@ class ExtrasSectionTest(unittest.TestCase):
             self.assertNotIn("Buy Me a Coffee", card)
             self.assertNotIn("buymeacoffee.com", card)
             self.assertNotIn("Also on Etsy", card)
+            amazon_url = {
+                "drafting-scenes-calendar": CALENDAR_AMAZON_URL,
+                "revit-naming-poster": POSTER_AMAZON_URL,
+                "cad-drafting-poster": CAD_POSTER_AMAZON_URL,
+            }[card_id]
             links = re.findall(r'<a class="([^"]*)" href="([^"]+)"([^>]*)>', card)
             if card_id == "drafting-scenes-calendar":
                 self.assertIn(">Buy on Amazon — $39.99<", card)
-                self.assertEqual(
-                    [(cls, href) for cls, href, _ in links],
-                    [
-                        ("card-title-link", spec["url"]),
-                        ("btn btn-primary", spec["url"]),
-                        ("btn btn-secondary", CALENDAR_AMAZON_URL),
-                    ],
-                )
             else:
-                self.assertNotIn("btn-secondary", card)
-                self.assertNotIn("amazon.com", card)
-                self.assertEqual(
-                    [(cls, href) for cls, href, _ in links],
-                    [
-                        ("card-title-link", spec["url"]),
-                        ("btn btn-primary", spec["url"]),
-                    ],
+                self.assertEqual(card.count(">Buy on Amazon<"), 1)
+                amazon = re.search(
+                    r'<a class="btn btn-secondary" href="[^"]+"[^>]*>Buy on Amazon</a>',
+                    card,
                 )
+                self.assertIsNotNone(amazon)
+                self.assertNotIn("$", amazon.group(0))
+            self.assertEqual(
+                [(cls, href) for cls, href, _ in links],
+                [
+                    ("card-title-link", spec["url"]),
+                    ("btn btn-primary", spec["url"]),
+                    ("btn btn-secondary", amazon_url),
+                ],
+            )
             for _, href, extra in links:
-                self.assertIn(href, (spec["url"], CALENDAR_AMAZON_URL))
+                self.assertIn(href, (spec["url"], amazon_url))
                 self.assertNotIn(spec["url"] + "/", card)
                 self.assertIn('target="_blank"', extra)
                 self.assertIn('rel="noopener"', extra)
@@ -202,7 +207,9 @@ class ExtrasSectionTest(unittest.TestCase):
         self.assertEqual(self.extras.count(CALENDAR_URL), 2)
         self.assertEqual(self.extras.count(CALENDAR_AMAZON_URL), 1)
         self.assertEqual(self.extras.count(POSTER_URL), 2)
+        self.assertEqual(self.extras.count(POSTER_AMAZON_URL), 1)
         self.assertEqual(self.extras.count(CAD_POSTER_URL), 2)
+        self.assertEqual(self.extras.count(CAD_POSTER_AMAZON_URL), 1)
         self.assertNotEqual(
             (ROOT / "images" / "cad-drafting-standards-poster-18x24.jpg").read_bytes(),
             (ROOT / "images" / "revit-naming-standards-poster-18x24.jpg").read_bytes(),

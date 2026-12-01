@@ -338,6 +338,9 @@ h3 { font-size: 1.2rem; }
 }
 /* "Buy on Amazon — $39.99" is longer than "Buy on Etsy", so these store buttons stack. */
 #drafting-scenes-calendar .purchase-actions { flex-direction: column; }
+/* Poster Amazon links use the same stacked store buttons as the calendar. */
+#revit-naming-poster .purchase-actions,
+#cad-drafting-poster .purchase-actions { flex-direction: column; }
 
 /* Preview */
 .preview-grid figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }

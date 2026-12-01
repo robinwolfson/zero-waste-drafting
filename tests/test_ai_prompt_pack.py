@@ -87,7 +87,8 @@ class AiPromptPackCardTest(unittest.TestCase):
         self.assertEqual([href for href, _ in primary], [BMAC])
         self.assertEqual([href for href, _ in secondary], [ETSY])
         self.assertEqual([href for href, _ in title], [BMAC])
-        self.assertIn(">Buy on Buy Me a Coffee — $9<", self.card)
+        self.assertIn(">Buy for $9<", self.card)
+        self.assertNotIn("Buy on Buy Me a Coffee", self.card)
         self.assertIn(">Etsy — $10<", self.card)
         for _, extra in primary + secondary + title:
             self.assertIn('target="_blank"', extra)
