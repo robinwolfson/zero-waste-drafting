@@ -82,6 +82,11 @@ class OptionCLayoutTest(unittest.TestCase):
                 "https://buymeacoffee.com/robinwolfson/e/593083",
                 "https://zerowastedrafting.etsy.com/listing/4609955222/six-sigma-green-belt-study-guide-2026-75",
             ),
+            "Green Belt Practice Exam Pack": (
+                "$12",
+                "https://buymeacoffee.com/robinwolfson/e/604909",
+                "https://www.etsy.com/listing/4629863402",
+            ),
             "The Lean Six Sigma Toolkit": (
                 "$9",
                 "https://buymeacoffee.com/robinwolfson/e/593067",
