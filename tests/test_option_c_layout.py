@@ -254,7 +254,18 @@ class OptionCLayoutTest(unittest.TestCase):
         articles_html = LEARN.split('id="articles"', 1)[1].split('id="videos"', 1)[0]
         videos = LEARN.split('id="videos"', 1)[1]
         self.assertIn("ASQ vs IASSC vs CSSC: Which Green Belt Certification Should You Actually Take?", articles_html)
-        self.assertEqual(len(set(re.findall(r"https://medium.com/@robinwolfson\.drafting/[a-z0-9-]+", LEARN))), 6)
+        self.assertEqual(len(set(re.findall(r"https://medium.com/@robinwolfson\.drafting/[a-z0-9-]+", LEARN))), 7)
+        self.assertIn(
+            "how-to-set-up-a-revit-project-template-in-order-without-a-mystery-rte-file-083171b14fe9",
+            articles_html,
+        )
+        self.assertIn(
+            "https://robinwolfson.substack.com/p/how-to-set-up-a-revit-project-template",
+            articles_html,
+        )
+        self.assertIn("https://www.amazon.com/dp/B0HTCH5F9N", SHOP)
+        self.assertIn("https://www.amazon.com/dp/B0HTCGWLPF", SHOP)
+        self.assertIn(">Buy on Amazon<", SHOP)
         self.assertEqual(len(set(re.findall(r"youtube\.com/watch\?v=([A-Za-z0-9_-]+)", LEARN))), 14)
         self.assertIn("https://www.youtube.com/watch?v=h29bPQ2JZKE", LEARN)
         self.assertIn("https://youtube.com/shorts/2V-zXY_i6O4", LEARN)
