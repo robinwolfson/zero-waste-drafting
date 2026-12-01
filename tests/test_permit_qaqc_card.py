@@ -130,6 +130,7 @@ class PermitKitCardTest(unittest.TestCase):
             self.titles_between("lean-six-sigma", "cad"),
             [
                 "Lean Six Sigma Green Belt Study Guide + 75-Question Practice Exam",
+                "Green Belt Practice Exam Pack",
                 "The Lean Six Sigma Toolkit",
             ],
         )
@@ -171,7 +172,7 @@ class PermitKitCardTest(unittest.TestCase):
         catalog = HTML.split('id="preview"', 1)[0]
         titles = [text_of(body, "h3") for _, body in articles(catalog)]
         self.assertEqual(len(titles), len(set(titles)))
-        self.assertEqual(len(titles), 19)
+        self.assertEqual(len(titles), 20)
         self.assertNotIn("CAD + Revit Bundle", HTML)
         self.assertNotIn("593901", HTML)
         self.assertNotIn("4609960632", HTML)
@@ -530,8 +531,8 @@ class PermitKitCardTest(unittest.TestCase):
             # Buy buttons still use the original store URLs and are separate from the title.
             self.assertIn(f'href="{target}"', body)
 
-        self.assertEqual(covers, 12)
-        self.assertEqual(title_links, 15)
+        self.assertEqual(covers, 13)
+        self.assertEqual(title_links, 16)
         # Preview and quiz images stay plain images, not lightbox triggers.
         preview = HTML.split('id="preview"', 1)[1].split("</section>", 1)[0]
         self.assertNotIn("card-image", preview)
