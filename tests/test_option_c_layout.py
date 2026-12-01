@@ -269,6 +269,7 @@ class OptionCLayoutTest(unittest.TestCase):
         self.assertEqual(len(set(re.findall(r"youtube\.com/watch\?v=([A-Za-z0-9_-]+)", LEARN))), 14)
         self.assertIn("https://www.youtube.com/watch?v=h29bPQ2JZKE", LEARN)
         self.assertIn("https://youtube.com/shorts/2V-zXY_i6O4", LEARN)
+        self.assertIn("https://youtube.com/shorts/veiuA_l1PBM", LEARN)
         self.assertIn("ZFQOWlmhil4", LEARN)
         self.assertIn("Read on Medium", articles_html)
         self.assertIn("Read on Substack", articles_html)
