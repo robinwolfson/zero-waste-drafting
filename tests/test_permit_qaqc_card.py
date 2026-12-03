@@ -533,10 +533,13 @@ class PermitKitCardTest(unittest.TestCase):
 
         self.assertEqual(covers, 13)
         self.assertEqual(title_links, 16)
-        # Preview and quiz images stay plain images, not lightbox triggers.
+        # "A look inside" previews enlarge in the same lightbox, without the square cover crop.
         preview = HTML.split('id="preview"', 1)[1].split("</section>", 1)[0]
         self.assertNotIn("card-image", preview)
+        self.assertIn('class="preview-zoom"', preview)
+        self.assertIn('data-lightbox-group="look-inside"', preview)
         self.assertIn("preview-green-belt-worked-example.jpg", preview)
+        self.assertEqual(preview.count("<button"), 3)
         self.assertNotIn('cdn.jsdelivr', HTML + CSS + js)
         self.assertNotIn("unpkg.com", HTML + CSS + js)
 
