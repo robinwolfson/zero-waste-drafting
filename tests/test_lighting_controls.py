@@ -40,6 +40,9 @@ EPISODE_4 = f'<li><a href="{EPISODE_4_HREF}">{EPISODE_4_TITLE}</a></li>'
 EPISODE_6_HREF = "https://youtube.com/shorts/veiuA_l1PBM"
 EPISODE_6_TITLE = "Florida Lighting Controls: Open Office Zones and the 20% Rule"
 EPISODE_6 = f'<li><a href="{EPISODE_6_HREF}">{EPISODE_6_TITLE}</a></li>'
+EPISODE_7_HREF = "https://youtube.com/shorts/tOtJDmJ6oaE"
+EPISODE_7_TITLE = "Florida Lighting Controls: Warehouse Aisles and the 50% Setpoint"
+EPISODE_7 = f'<li><a href="{EPISODE_7_HREF}">{EPISODE_7_TITLE}</a></li>'
 
 
 def articles(html):
@@ -107,12 +110,14 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_3, episodes)
         self.assertIn(EPISODE_4, episodes)
         self.assertIn(EPISODE_6, episodes)
+        self.assertIn(EPISODE_7, episodes)
         self.assertLess(episodes.index(EPISODE_1), episodes.index(EPISODE_2))
         self.assertLess(episodes.index(EPISODE_2), episodes.index(EPISODE_3))
         self.assertLess(episodes.index(EPISODE_3), episodes.index(EPISODE_4))
         self.assertLess(episodes.index(EPISODE_4), episodes.index(EPISODE_6))
-        self.assertLess(episodes.index(EPISODE_6), episodes.index(soon))
-        self.assertEqual(episodes.count("<li>"), 6)
+        self.assertLess(episodes.index(EPISODE_6), episodes.index(EPISODE_7))
+        self.assertLess(episodes.index(EPISODE_7), episodes.index(soon))
+        self.assertEqual(episodes.count("<li>"), 7)
         self.assertIn(".episode-list a", CSS)
         self.assertIn(".episode-soon", CSS)
         youtube = hrefs(self.videos, "btn btn-primary")
@@ -178,6 +183,7 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_3_HREF, self.live)
         self.assertIn(EPISODE_4_HREF, self.live)
         self.assertIn(EPISODE_6_HREF, self.live)
+        self.assertIn(EPISODE_7_HREF, self.live)
         self.assertNotIn("VIDEO_ID", self.live)
 
     def test_live_links_are_absolute(self):
