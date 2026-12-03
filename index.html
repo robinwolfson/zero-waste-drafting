@@ -502,15 +502,21 @@
         <h2 id="preview-title">A look inside</h2>
         <div class="preview-grid">
           <figure>
-            <img src="images/preview-green-belt-worked-example.jpg" width="800" height="800" loading="lazy" alt="Sample page from the Green Belt Study Guide showing a worked example with the calculation steps">
+            <button type="button" class="preview-zoom" data-lightbox-group="look-inside" aria-haspopup="dialog" aria-controls="product-lightbox" aria-label="View larger image: Green Belt Study Guide: a worked example">
+              <img src="images/preview-green-belt-worked-example.jpg" width="800" height="800" loading="lazy" alt="Sample page from the Green Belt Study Guide showing a worked example with the calculation steps">
+            </button>
             <figcaption>Green Belt Study Guide: a worked example</figcaption>
           </figure>
           <figure>
-            <img src="images/preview-toolkit-sipoc-example.jpg" width="800" height="800" loading="lazy" alt="Sample page from the Lean Six Sigma Toolkit showing a filled-in SIPOC example">
+            <button type="button" class="preview-zoom" data-lightbox-group="look-inside" aria-haspopup="dialog" aria-controls="product-lightbox" aria-label="View larger image: Lean Six Sigma Toolkit: SIPOC example">
+              <img src="images/preview-toolkit-sipoc-example.jpg" width="800" height="800" loading="lazy" alt="Sample page from the Lean Six Sigma Toolkit showing a filled-in SIPOC example">
+            </button>
             <figcaption>Lean Six Sigma Toolkit: SIPOC example</figcaption>
           </figure>
           <figure>
-            <img src="images/preview-cad-rate-calculator.jpg" width="800" height="800" loading="lazy" alt="Preview of the Rate Calculator tab in the Freelance CAD Drafting Starter Workbook">
+            <button type="button" class="preview-zoom" data-lightbox-group="look-inside" aria-haspopup="dialog" aria-controls="product-lightbox" aria-label="View larger image: Freelance CAD Guide: Rate Calculator">
+              <img src="images/preview-cad-rate-calculator.jpg" width="800" height="800" loading="lazy" alt="Preview of the Rate Calculator tab in the Freelance CAD Drafting Starter Workbook">
+            </button>
             <figcaption>Freelance CAD Guide: Rate Calculator</figcaption>
           </figure>
         </div>
@@ -948,8 +954,17 @@
       <button type="button" class="lightbox-close" aria-label="Close expanded image" data-lightbox-close>
         <span aria-hidden="true">&times;</span>
       </button>
-      <img class="lightbox-image" alt="">
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-nav="prev" hidden aria-label="Previous image">
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+        <img class="lightbox-image" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" data-lightbox-nav="next" hidden aria-label="Next image">
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
       <p id="lightbox-caption" class="lightbox-caption"></p>
+      <p class="lightbox-status sr-only" aria-live="polite"></p>
     </div>
   </div>
   <script src="lightbox.js" defer></script>
