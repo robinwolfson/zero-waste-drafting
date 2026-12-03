@@ -259,13 +259,21 @@ class OptionCLayoutTest(unittest.TestCase):
         articles_html = LEARN.split('id="articles"', 1)[1].split('id="videos"', 1)[0]
         videos = LEARN.split('id="videos"', 1)[1]
         self.assertIn("ASQ vs IASSC vs CSSC: Which Green Belt Certification Should You Actually Take?", articles_html)
-        self.assertEqual(len(set(re.findall(r"https://medium.com/@robinwolfson\.drafting/[a-z0-9-]+", LEARN))), 7)
+        self.assertEqual(len(set(re.findall(r"https://medium.com/@robinwolfson\.drafting/[a-z0-9-]+", LEARN))), 8)
         self.assertIn(
             "how-to-set-up-a-revit-project-template-in-order-without-a-mystery-rte-file-083171b14fe9",
             articles_html,
         )
         self.assertIn(
             "https://robinwolfson.substack.com/p/how-to-set-up-a-revit-project-template",
+            articles_html,
+        )
+        self.assertIn(
+            "what-to-put-on-lighting-control-drawings-so-nobody-has-to-guess-d66d1f3ffa96",
+            articles_html,
+        )
+        self.assertIn(
+            "https://robinwolfson.substack.com/p/what-to-put-on-lighting-control-drawings",
             articles_html,
         )
         self.assertIn("https://www.amazon.com/dp/B0HTCH5F9N", SHOP)
@@ -277,6 +285,8 @@ class OptionCLayoutTest(unittest.TestCase):
         self.assertIn("https://youtube.com/shorts/2V-zXY_i6O4", LEARN)
         self.assertIn("https://youtube.com/shorts/veiuA_l1PBM", LEARN)
         self.assertIn("https://youtube.com/shorts/tOtJDmJ6oaE", LEARN)
+        self.assertIn("https://youtube.com/shorts/ssDWEy1QkPk", LEARN)
+        self.assertIn("Lighting Control Drawings: What to Put on Them So Nobody Guesses", LEARN)
         self.assertIn("ZFQOWlmhil4", LEARN)
         self.assertIn("Read on Medium", articles_html)
         self.assertIn("Read on Substack", articles_html)
