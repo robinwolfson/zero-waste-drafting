@@ -1,6 +1,6 @@
 """Articles section: every published article, newest first.
 
-Five pieces are on Medium and Substack. The two oldest are on Medium only;
+Six pieces are on Medium and Substack. The two oldest are on Medium only;
 their Substack URLs do not exist, so those cards do not invent a Substack link.
 
 Run from the repo root: python3 -m unittest tests/test_shop_articles.py
@@ -59,11 +59,18 @@ TEMPLATE_MEDIUM = (
 )
 TEMPLATE_SUBSTACK = "https://robinwolfson.substack.com/p/how-to-set-up-a-revit-project-template"
 TEMPLATE_TITLE = "How to Set Up a Revit Project Template, in Order (Without a Mystery .rte File)"
+DRAWINGS_MEDIUM = (
+    "https://medium.com/@robinwolfson.drafting/"
+    "what-to-put-on-lighting-control-drawings-so-nobody-has-to-guess-d66d1f3ffa96"
+)
+DRAWINGS_SUBSTACK = "https://robinwolfson.substack.com/p/what-to-put-on-lighting-control-drawings"
+DRAWINGS_TITLE = "What to Put on Lighting Control Drawings So Nobody Has to Guess"
 BANNED_CHECKOUTS = ("/e/593903", "/e/593901", "/e/593132")
 
 # Newest first. substack is None when Robin has not published that piece there.
 # Article cards do not link a related product; product sections link back to an article.
 PUBLISHED = (
+    ("lighting-control-drawings-article", DRAWINGS_TITLE, "Lighting control drawings", DRAWINGS_MEDIUM, DRAWINGS_SUBSTACK),
     ("revit-template-article", TEMPLATE_TITLE, "Revit template", TEMPLATE_MEDIUM, TEMPLATE_SUBSTACK),
     ("green-belt-certification-article", GB_TITLE, "Green Belt certification", GB_MEDIUM, GB_SUBSTACK),
     ("ai-autocad-revit-article", AI_TITLE, "AutoCAD and Revit", AI_MEDIUM, AI_SUBSTACK),
