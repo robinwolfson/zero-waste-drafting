@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get your free Excel scorer | Zero Waste Drafting</title>
+  <meta name="description" content="Paperback buyers: enter your email and we'll send the Excel auto-scorer for Lean Six Sigma Green Belt Practice Exams.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .scorer-wrap { max-width: 40rem; margin: 0 auto; }
+    .scorer-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.75rem; }
+    .scorer-card label { display: block; font-weight: 600; margin: .9rem 0 .3rem; }
+    .scorer-card input[type="email"], .scorer-card input[type="text"] {
+      width: 100%; box-sizing: border-box; font: inherit; padding: .7rem .8rem;
+      border: 1px solid #b8c0d0; border-radius: 8px;
+    }
+    .scorer-card button { margin-top: 1.2rem; cursor: pointer; font: inherit; }
+    .scorer-msg { margin-top: 1rem; font-weight: 600; }
+    .scorer-msg.error { color: #9b1c1c; }
+    .scorer-small { color: var(--muted); font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Zero Waste Drafting home">
+        <img src="../images/favicon.svg" alt="" width="32" height="32">
+        <span>Zero Waste Drafting</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container scorer-wrap">
+      <p class="eyebrow">Free companion file</p>
+      <h1>Get your free Excel scorer</h1>
+      <p>This is the Excel auto-scorer that goes with the <em>Lean Six Sigma Green Belt Practice Exams</em> paperback. Enter your email and we'll send it to you. First name is optional.</p>
+
+      <div class="scorer-card">
+        <!-- Posts to the MailerLite embedded form "Green Belt Practice Exams — Excel scorer"
+             (form 206314470627083980), which adds the subscriber to the group
+             "Zero Waste Drafting - Green Belt exam scorer". -->
+        <form id="scorer-form" action="https://assets.mailerlite.com/jsonp/2771828/forms/206314470627083980/subscribe" method="post" novalidate>
+          <label for="scorer-email">Email</label>
+          <input id="scorer-email" name="fields[email]" type="email" autocomplete="email" required placeholder="you@example.com">
+          <label for="scorer-name">First name (optional)</label>
+          <input id="scorer-name" name="fields[name]" type="text" autocomplete="given-name" placeholder="First name">
+          <input type="hidden" name="ml-submit" value="1">
+          <input type="hidden" name="anticsrf" value="true">
+          <button type="submit" class="btn btn-primary">Send me the Excel scorer</button>
+          <p id="scorer-msg" class="scorer-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <p class="scorer-small">We use your email only to send this file and occasional study tips. Unsubscribe anytime. The file is for purchasers of the book; please do not post it publicly.</p>
+      <p class="scorer-small">Independent practice material. Not affiliated with or endorsed by ASQ, IASSC, PeopleCert, CSSC, or any certification body.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="brand-footer">Zero Waste Drafting</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("scorer-form");
+      var msg = document.getElementById("scorer-msg");
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var email = form.querySelector("#scorer-email").value.trim();
+        msg.classList.remove("error");
+        if (!email || email.indexOf("@") < 1) {
+          msg.textContent = "Please enter a valid email address.";
+          msg.classList.add("error");
+          return;
+        }
+        var btn = form.querySelector("button[type=submit]");
+        btn.disabled = true;
+        msg.textContent = "Sending…";
+        fetch(form.action, { method: "POST", body: new FormData(form) })
+          .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+          .then(function (data) {
+            btn.disabled = false;
+            if (data && data.success === false) {
+              var errs = data.errors && data.errors.fields ? data.errors.fields : {};
+              var first = Object.keys(errs).length ? errs[Object.keys(errs)[0]][0] : "Something went wrong. Please try again.";
+              msg.textContent = first;
+              msg.classList.add("error");
+              return;
+            }
+            form.reset();
+            msg.textContent = "Thanks! Check your inbox for the Excel scorer. If you don't see it, look in spam or promotions.";
+          })
+          .catch(function () {
+            btn.disabled = false;
+            msg.textContent = "Something went wrong. Please try again.";
+            msg.classList.add("error");
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
