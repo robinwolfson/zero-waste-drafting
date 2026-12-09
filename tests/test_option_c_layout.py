@@ -303,6 +303,19 @@ class OptionCLayoutTest(unittest.TestCase):
         self.assertIn("Physical print-on-demand items, sold on Etsy. The calendar is also on Amazon.", SHOP)
         self.assertIn("https://www.amazon.com/dp/B0HT3V8KF7", SHOP)
         self.assertIn("Paperback on Amazon — $24.99", SHOP)
+        self.assertIn("https://www.amazon.com/dp/B0HVC8F6K4", SHOP)
+        self.assertIn("Paperback on Amazon — $16.99", SHOP)
+        self.assertIn("https://www.amazon.com/dp/B0HTZM13ZV", SHOP)
+        self.assertIn("Paperback on Amazon — $19.99", SHOP)
+        freelance = next(
+            body
+            for attrs, body in articles(SHOP)
+            if attr(attrs, "id") == "freelance-cad-guide"
+        )
+        self.assertIn("https://www.amazon.com/dp/B0HTZM13ZV", freelance)
+        self.assertIn('target="_blank"', freelance)
+        self.assertIn('rel="noopener"', freelance)
+        self.assertIn(">Paperback on Amazon — $19.99<", freelance)
         self.assertIn("https://www.amazon.com/dp/B0HSVXGLQF", SHOP)
         self.assertIn("Buy on Amazon — $39.99", SHOP)
         self.assertIn('id="preview"', SHOP)
