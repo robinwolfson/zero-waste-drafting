@@ -14,6 +14,7 @@ COVER = ROOT / "images" / "green-belt-practice-exam-pack-cover.jpg"
 
 BMAC = "https://buymeacoffee.com/robinwolfson/e/604909"
 ETSY = "https://www.etsy.com/listing/4629863402"
+AMAZON = "https://www.amazon.com/dp/B0HVC8F6K4"
 TITLE = "Green Belt Practice Exam Pack"
 COPY = (
     "Two full-length timed Green Belt mock exams, 200 original questions with "
@@ -113,12 +114,26 @@ class GreenBeltPracticeExamPackTest(unittest.TestCase):
         secondary = hrefs(self.card, "btn btn-secondary")
         title = hrefs(self.card, "card-title-link")
         self.assertEqual([href for href, _ in primary], [BMAC])
-        self.assertEqual([href for href, _ in secondary], [ETSY])
+        self.assertEqual([href for href, _ in secondary], [ETSY, AMAZON])
         self.assertEqual([href for href, _ in title], [BMAC])
+        self.assertIn("Paperback on Amazon — $16.99", self.card)
         for _, extra in primary + secondary + title:
             self.assertIn('target="_blank"', extra)
             self.assertIn('rel="noopener"', extra)
         self.assertIn('class="purchase-actions"', self.card)
+
+    def test_exam_scorer_links_the_paperback(self):
+        page = (ROOT / "exam-scorer" / "index.html").read_text(encoding="utf-8")
+        form = page.split('<form id="scorer-form"', 1)[1].split("</form>", 1)[0]
+        self.assertIn(AMAZON, page)
+        self.assertIn(">Get the paperback<", page)
+        self.assertIn('target="_blank"', page)
+        self.assertIn('rel="noopener"', page)
+        self.assertNotIn(AMAZON, form)
+        self.assertIn(
+            'action="https://assets.mailerlite.com/jsonp/2771828/forms/206314470627083980/subscribe"',
+            page,
+        )
 
     def test_cover_file(self):
         self.assertTrue(COVER.is_file())
