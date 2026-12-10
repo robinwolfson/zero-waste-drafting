@@ -287,6 +287,8 @@ class OptionCLayoutTest(unittest.TestCase):
         self.assertIn("https://youtube.com/shorts/tOtJDmJ6oaE", LEARN)
         self.assertIn("https://youtube.com/shorts/G-gYWsehv4M", LEARN)
         self.assertIn("Florida Lighting Controls: Time-Switch Exceptions and the 2-Hour Override", LEARN)
+        self.assertIn("https://youtube.com/shorts/BCx523i83WU", LEARN)
+        self.assertIn("Florida Lighting Controls: Exterior Shutoff and the 50% Overnight Setback", LEARN)
         self.assertIn("https://youtube.com/shorts/ssDWEy1QkPk", LEARN)
         self.assertIn("Lighting Control Drawings: What to Put on Them So Nobody Guesses", LEARN)
         self.assertIn("ZFQOWlmhil4", LEARN)
