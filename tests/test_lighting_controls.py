@@ -46,9 +46,15 @@ EPISODE_7 = f'<li><a href="{EPISODE_7_HREF}">{EPISODE_7_TITLE}</a></li>'
 EPISODE_8_HREF = "https://youtube.com/shorts/G-gYWsehv4M"
 EPISODE_8_TITLE = "Florida Lighting Controls: Time-Switch Exceptions and the 2-Hour Override"
 EPISODE_8 = f'<li><a href="{EPISODE_8_HREF}">{EPISODE_8_TITLE}</a></li>'
+EPISODE_9_HREF = "https://youtube.com/shorts/AzaCWRxswu0"
+EPISODE_9_TITLE = "Florida Lighting Controls: Daylight Zones and the 150 W Trigger"
+EPISODE_9 = f'<li><a href="{EPISODE_9_HREF}">{EPISODE_9_TITLE}</a></li>'
 EPISODE_10_HREF = "https://youtube.com/shorts/BCx523i83WU"
 EPISODE_10_TITLE = "Florida Lighting Controls: Exterior Shutoff and the 50% Overnight Setback"
 EPISODE_10 = f'<li><a href="{EPISODE_10_HREF}">{EPISODE_10_TITLE}</a></li>'
+EPISODE_11_HREF = "https://youtube.com/shorts/Ypp0U7Rkbcw"
+EPISODE_11_TITLE = "Florida Lighting Controls: Parking Garages and the 30% / 20-Minute Rule"
+EPISODE_11 = f'<li><a href="{EPISODE_11_HREF}">{EPISODE_11_TITLE}</a></li>'
 # Built from Article 08. Same tile as the numbered Shorts, with no episode number.
 DRAWINGS_HREF = "https://youtube.com/shorts/ssDWEy1QkPk"
 DRAWINGS_TITLE = "Lighting Control Drawings: What to Put on Them So Nobody Guesses"
@@ -122,7 +128,9 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_6, episodes)
         self.assertIn(EPISODE_7, episodes)
         self.assertIn(EPISODE_8, episodes)
+        self.assertIn(EPISODE_9, episodes)
         self.assertIn(EPISODE_10, episodes)
+        self.assertIn(EPISODE_11, episodes)
         self.assertIn(DRAWINGS_SHORT, episodes)
         self.assertNotIn("Episode", DRAWINGS_TITLE)
         self.assertLess(episodes.index(EPISODE_1), episodes.index(EPISODE_2))
@@ -131,10 +139,12 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertLess(episodes.index(EPISODE_4), episodes.index(EPISODE_6))
         self.assertLess(episodes.index(EPISODE_6), episodes.index(EPISODE_7))
         self.assertLess(episodes.index(EPISODE_7), episodes.index(EPISODE_8))
-        self.assertLess(episodes.index(EPISODE_8), episodes.index(EPISODE_10))
-        self.assertLess(episodes.index(EPISODE_10), episodes.index(DRAWINGS_SHORT))
+        self.assertLess(episodes.index(EPISODE_8), episodes.index(EPISODE_9))
+        self.assertLess(episodes.index(EPISODE_9), episodes.index(EPISODE_10))
+        self.assertLess(episodes.index(EPISODE_10), episodes.index(EPISODE_11))
+        self.assertLess(episodes.index(EPISODE_11), episodes.index(DRAWINGS_SHORT))
         self.assertLess(episodes.index(DRAWINGS_SHORT), episodes.index(soon))
-        self.assertEqual(episodes.count("<li>"), 10)
+        self.assertEqual(episodes.count("<li>"), 12)
         self.assertIn(".episode-list a", CSS)
         self.assertIn(".episode-soon", CSS)
         youtube = hrefs(self.videos, "btn btn-primary")
@@ -202,7 +212,9 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_6_HREF, self.live)
         self.assertIn(EPISODE_7_HREF, self.live)
         self.assertIn(EPISODE_8_HREF, self.live)
+        self.assertIn(EPISODE_9_HREF, self.live)
         self.assertIn(EPISODE_10_HREF, self.live)
+        self.assertIn(EPISODE_11_HREF, self.live)
         self.assertIn(DRAWINGS_HREF, self.live)
         self.assertNotIn("VIDEO_ID", self.live)
 
