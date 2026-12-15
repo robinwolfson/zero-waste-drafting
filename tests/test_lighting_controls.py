@@ -37,6 +37,9 @@ EPISODE_3 = f'<li><a href="{EPISODE_3_HREF}">{EPISODE_3_TITLE}</a></li>'
 EPISODE_4_HREF = "https://youtube.com/shorts/2V-zXY_i6O4"
 EPISODE_4_TITLE = "Florida Lighting Controls: Occupancy Sensor or Vacancy Sensor?"
 EPISODE_4 = f'<li><a href="{EPISODE_4_HREF}">{EPISODE_4_TITLE}</a></li>'
+EPISODE_5_HREF = "https://youtube.com/shorts/l0QLpc2gdic"
+EPISODE_5_TITLE = "Florida Lighting Controls: Where Is Full Auto-On Allowed?"
+EPISODE_5 = f'<li><a href="{EPISODE_5_HREF}">{EPISODE_5_TITLE}</a></li>'
 EPISODE_6_HREF = "https://youtube.com/shorts/veiuA_l1PBM"
 EPISODE_6_TITLE = "Florida Lighting Controls: Open Office Zones and the 20% Rule"
 EPISODE_6 = f'<li><a href="{EPISODE_6_HREF}">{EPISODE_6_TITLE}</a></li>'
@@ -58,10 +61,9 @@ EPISODE_11 = f'<li><a href="{EPISODE_11_HREF}">{EPISODE_11_TITLE}</a></li>'
 EPISODE_12_HREF = "https://youtube.com/shorts/cOppP0wI9cw"
 EPISODE_12_TITLE = "Florida Lighting Controls Finale: 3 Notes Your Permit Set Needs (C103.2, C408.3)"
 EPISODE_12 = f'<li><a href="{EPISODE_12_HREF}">{EPISODE_12_TITLE}</a></li>'
-# Built from Article 08. Same tile as the numbered Shorts, with no episode number.
+# Not a series episode. It is not listed on the page.
 DRAWINGS_HREF = "https://youtube.com/shorts/ssDWEy1QkPk"
 DRAWINGS_TITLE = "Lighting Control Drawings: What to Put on Them So Nobody Guesses"
-DRAWINGS_SHORT = f'<li><a href="{DRAWINGS_HREF}">{DRAWINGS_TITLE}</a></li>'
 
 
 def articles(html):
@@ -128,6 +130,7 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_2, episodes)
         self.assertIn(EPISODE_3, episodes)
         self.assertIn(EPISODE_4, episodes)
+        self.assertIn(EPISODE_5, episodes)
         self.assertIn(EPISODE_6, episodes)
         self.assertIn(EPISODE_7, episodes)
         self.assertIn(EPISODE_8, episodes)
@@ -135,19 +138,19 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_10, episodes)
         self.assertIn(EPISODE_11, episodes)
         self.assertIn(EPISODE_12, episodes)
-        self.assertIn(DRAWINGS_SHORT, episodes)
-        self.assertNotIn("Episode", DRAWINGS_TITLE)
+        self.assertNotIn(DRAWINGS_HREF, HTML)
+        self.assertNotIn(DRAWINGS_TITLE, HTML)
         self.assertLess(episodes.index(EPISODE_1), episodes.index(EPISODE_2))
         self.assertLess(episodes.index(EPISODE_2), episodes.index(EPISODE_3))
         self.assertLess(episodes.index(EPISODE_3), episodes.index(EPISODE_4))
-        self.assertLess(episodes.index(EPISODE_4), episodes.index(EPISODE_6))
+        self.assertLess(episodes.index(EPISODE_4), episodes.index(EPISODE_5))
+        self.assertLess(episodes.index(EPISODE_5), episodes.index(EPISODE_6))
         self.assertLess(episodes.index(EPISODE_6), episodes.index(EPISODE_7))
         self.assertLess(episodes.index(EPISODE_7), episodes.index(EPISODE_8))
         self.assertLess(episodes.index(EPISODE_8), episodes.index(EPISODE_9))
         self.assertLess(episodes.index(EPISODE_9), episodes.index(EPISODE_10))
         self.assertLess(episodes.index(EPISODE_10), episodes.index(EPISODE_11))
         self.assertLess(episodes.index(EPISODE_11), episodes.index(EPISODE_12))
-        self.assertLess(episodes.index(EPISODE_12), episodes.index(DRAWINGS_SHORT))
         self.assertNotIn("More episodes coming", episodes)
         self.assertNotIn("episode-soon", episodes)
         self.assertEqual(episodes.count("<li>"), 12)
@@ -215,6 +218,7 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_2_HREF, self.live)
         self.assertIn(EPISODE_3_HREF, self.live)
         self.assertIn(EPISODE_4_HREF, self.live)
+        self.assertIn(EPISODE_5_HREF, self.live)
         self.assertIn(EPISODE_6_HREF, self.live)
         self.assertIn(EPISODE_7_HREF, self.live)
         self.assertIn(EPISODE_8_HREF, self.live)
@@ -222,7 +226,7 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_10_HREF, self.live)
         self.assertIn(EPISODE_11_HREF, self.live)
         self.assertIn(EPISODE_12_HREF, self.live)
-        self.assertIn(DRAWINGS_HREF, self.live)
+        self.assertNotIn(DRAWINGS_HREF, self.live)
         self.assertNotIn("VIDEO_ID", self.live)
 
     def test_live_links_are_absolute(self):
