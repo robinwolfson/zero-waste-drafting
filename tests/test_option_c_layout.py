@@ -259,7 +259,7 @@ class OptionCLayoutTest(unittest.TestCase):
         articles_html = LEARN.split('id="articles"', 1)[1].split('id="videos"', 1)[0]
         videos = LEARN.split('id="videos"', 1)[1]
         self.assertIn("ASQ vs IASSC vs CSSC: Which Green Belt Certification Should You Actually Take?", articles_html)
-        self.assertEqual(len(set(re.findall(r"https://medium.com/@robinwolfson\.drafting/[a-z0-9-]+", LEARN))), 8)
+        self.assertEqual(len(set(re.findall(r"https://medium.com/@robinwolfson\.drafting/[a-z0-9-]+", LEARN))), 10)
         self.assertIn(
             "how-to-set-up-a-revit-project-template-in-order-without-a-mystery-rte-file-083171b14fe9",
             articles_html,
@@ -274,6 +274,22 @@ class OptionCLayoutTest(unittest.TestCase):
         )
         self.assertIn(
             "https://robinwolfson.substack.com/p/what-to-put-on-lighting-control-drawings",
+            articles_html,
+        )
+        self.assertIn(
+            "the-dmaic-templates-youll-actually-use-on-your-first-green-belt-project-76a2c7e5686c",
+            articles_html,
+        )
+        self.assertIn(
+            "https://robinwolfson.substack.com/p/the-dmaic-templates-youll-actually",
+            articles_html,
+        )
+        self.assertIn(
+            "ai-made-your-cad-work-faster-dont-bill-yourself-a-pay-cut-c3b343825ebc",
+            articles_html,
+        )
+        self.assertIn(
+            "https://robinwolfson.substack.com/p/ai-made-your-cad-work-faster-dont",
             articles_html,
         )
         self.assertIn("https://www.amazon.com/dp/B0HTCH5F9N", SHOP)
@@ -293,6 +309,12 @@ class OptionCLayoutTest(unittest.TestCase):
         self.assertIn("Florida Lighting Controls: Exterior Shutoff and the 50% Overnight Setback", LEARN)
         self.assertIn("https://youtube.com/shorts/Ypp0U7Rkbcw", LEARN)
         self.assertIn("Florida Lighting Controls: Parking Garages and the 30% / 20-Minute Rule", LEARN)
+        self.assertIn("https://youtube.com/shorts/cOppP0wI9cw", LEARN)
+        self.assertIn(
+            "Florida Lighting Controls Finale: 3 Notes Your Permit Set Needs (C103.2, C408.3)",
+            LEARN,
+        )
+        self.assertNotIn('<span class="episode-soon">More episodes coming</span>', LEARN)
         self.assertIn("https://youtube.com/shorts/ssDWEy1QkPk", LEARN)
         self.assertIn("Lighting Control Drawings: What to Put on Them So Nobody Guesses", LEARN)
         self.assertIn("ZFQOWlmhil4", LEARN)
@@ -300,7 +322,6 @@ class OptionCLayoutTest(unittest.TestCase):
         self.assertIn("Read on Substack", articles_html)
         self.assertIn("Video Tutorials", videos)
         self.assertIn("Florida Lighting Controls in 30 Seconds", LEARN)
-        self.assertIn("More episodes coming", LEARN)
         self.assertIn(
             '<li><a href="https://www.youtube.com/shorts/VIDEO_ID">Episode title</a></li>',
             LEARN,

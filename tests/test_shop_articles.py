@@ -1,6 +1,6 @@
 """Articles section: every published article, newest first.
 
-Six pieces are on Medium and Substack. The two oldest are on Medium only;
+Eight pieces are on Medium and Substack. The two oldest are on Medium only;
 their Substack URLs do not exist, so those cards do not invent a Substack link.
 
 Run from the repo root: python3 -m unittest tests/test_shop_articles.py
@@ -65,11 +65,25 @@ DRAWINGS_MEDIUM = (
 )
 DRAWINGS_SUBSTACK = "https://robinwolfson.substack.com/p/what-to-put-on-lighting-control-drawings"
 DRAWINGS_TITLE = "What to Put on Lighting Control Drawings So Nobody Has to Guess"
+DMAIC_MEDIUM = (
+    "https://medium.com/@robinwolfson.drafting/"
+    "the-dmaic-templates-youll-actually-use-on-your-first-green-belt-project-76a2c7e5686c"
+)
+DMAIC_SUBSTACK = "https://robinwolfson.substack.com/p/the-dmaic-templates-youll-actually"
+DMAIC_TITLE = "The DMAIC Templates You\u2019ll Actually Use on Your First Green Belt Project"
+CAD_RATES_MEDIUM = (
+    "https://medium.com/@robinwolfson.drafting/"
+    "ai-made-your-cad-work-faster-dont-bill-yourself-a-pay-cut-c3b343825ebc"
+)
+CAD_RATES_SUBSTACK = "https://robinwolfson.substack.com/p/ai-made-your-cad-work-faster-dont"
+CAD_RATES_TITLE = "AI Made Your CAD Work Faster. Don\u2019t Bill Yourself a Pay Cut."
 BANNED_CHECKOUTS = ("/e/593903", "/e/593901", "/e/593132")
 
 # Newest first. substack is None when Robin has not published that piece there.
 # Article cards do not link a related product; product sections link back to an article.
 PUBLISHED = (
+    ("dmaic-templates-article", DMAIC_TITLE, "DMAIC templates", DMAIC_MEDIUM, DMAIC_SUBSTACK),
+    ("cad-rates-article", CAD_RATES_TITLE, "CAD rates", CAD_RATES_MEDIUM, CAD_RATES_SUBSTACK),
     ("lighting-control-drawings-article", DRAWINGS_TITLE, "Lighting control drawings", DRAWINGS_MEDIUM, DRAWINGS_SUBSTACK),
     ("revit-template-article", TEMPLATE_TITLE, "Revit template", TEMPLATE_MEDIUM, TEMPLATE_SUBSTACK),
     ("green-belt-certification-article", GB_TITLE, "Green Belt certification", GB_MEDIUM, GB_SUBSTACK),
