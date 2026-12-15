@@ -120,7 +120,8 @@ class LightingControlsSectionTest(unittest.TestCase):
 
     def test_shorts_shelf_lists_episode_one(self):
         self.assertIn("Florida Lighting Controls in 30 Seconds", self.videos)
-        self.assertIn("A series of 30-second YouTube Shorts. More episodes are coming.", self.videos)
+        self.assertIn("<p>A series of 30-second YouTube Shorts.</p>", self.videos)
+        self.assertNotIn("More episodes are coming", self.videos)
         self.assertIn(EPISODE_LINE, self.videos)
         episodes = self.live.split('class="episode-list"', 1)[1].split("</ol>", 1)[0]
         self.assertIn(EPISODE_1, episodes)
