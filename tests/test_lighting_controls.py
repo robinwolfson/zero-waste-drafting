@@ -55,6 +55,9 @@ EPISODE_10 = f'<li><a href="{EPISODE_10_HREF}">{EPISODE_10_TITLE}</a></li>'
 EPISODE_11_HREF = "https://youtube.com/shorts/Ypp0U7Rkbcw"
 EPISODE_11_TITLE = "Florida Lighting Controls: Parking Garages and the 30% / 20-Minute Rule"
 EPISODE_11 = f'<li><a href="{EPISODE_11_HREF}">{EPISODE_11_TITLE}</a></li>'
+EPISODE_12_HREF = "https://youtube.com/shorts/cOppP0wI9cw"
+EPISODE_12_TITLE = "Florida Lighting Controls Finale: 3 Notes Your Permit Set Needs (C103.2, C408.3)"
+EPISODE_12 = f'<li><a href="{EPISODE_12_HREF}">{EPISODE_12_TITLE}</a></li>'
 # Built from Article 08. Same tile as the numbered Shorts, with no episode number.
 DRAWINGS_HREF = "https://youtube.com/shorts/ssDWEy1QkPk"
 DRAWINGS_TITLE = "Lighting Control Drawings: What to Put on Them So Nobody Guesses"
@@ -117,10 +120,10 @@ class LightingControlsSectionTest(unittest.TestCase):
 
     def test_shorts_shelf_lists_episode_one(self):
         self.assertIn("Florida Lighting Controls in 30 Seconds", self.videos)
-        self.assertIn("A series of 30-second YouTube Shorts. More episodes are coming.", self.videos)
+        self.assertIn("<p>A series of 30-second YouTube Shorts.</p>", self.videos)
+        self.assertNotIn("More episodes are coming", self.videos)
         self.assertIn(EPISODE_LINE, self.videos)
         episodes = self.live.split('class="episode-list"', 1)[1].split("</ol>", 1)[0]
-        soon = '<li><span class="episode-soon">More episodes coming</span></li>'
         self.assertIn(EPISODE_1, episodes)
         self.assertIn(EPISODE_2, episodes)
         self.assertIn(EPISODE_3, episodes)
@@ -131,6 +134,7 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_9, episodes)
         self.assertIn(EPISODE_10, episodes)
         self.assertIn(EPISODE_11, episodes)
+        self.assertIn(EPISODE_12, episodes)
         self.assertIn(DRAWINGS_SHORT, episodes)
         self.assertNotIn("Episode", DRAWINGS_TITLE)
         self.assertLess(episodes.index(EPISODE_1), episodes.index(EPISODE_2))
@@ -142,8 +146,10 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertLess(episodes.index(EPISODE_8), episodes.index(EPISODE_9))
         self.assertLess(episodes.index(EPISODE_9), episodes.index(EPISODE_10))
         self.assertLess(episodes.index(EPISODE_10), episodes.index(EPISODE_11))
-        self.assertLess(episodes.index(EPISODE_11), episodes.index(DRAWINGS_SHORT))
-        self.assertLess(episodes.index(DRAWINGS_SHORT), episodes.index(soon))
+        self.assertLess(episodes.index(EPISODE_11), episodes.index(EPISODE_12))
+        self.assertLess(episodes.index(EPISODE_12), episodes.index(DRAWINGS_SHORT))
+        self.assertNotIn("More episodes coming", episodes)
+        self.assertNotIn("episode-soon", episodes)
         self.assertEqual(episodes.count("<li>"), 12)
         self.assertIn(".episode-list a", CSS)
         self.assertIn(".episode-soon", CSS)
@@ -215,6 +221,7 @@ class LightingControlsSectionTest(unittest.TestCase):
         self.assertIn(EPISODE_9_HREF, self.live)
         self.assertIn(EPISODE_10_HREF, self.live)
         self.assertIn(EPISODE_11_HREF, self.live)
+        self.assertIn(EPISODE_12_HREF, self.live)
         self.assertIn(DRAWINGS_HREF, self.live)
         self.assertNotIn("VIDEO_ID", self.live)
 
